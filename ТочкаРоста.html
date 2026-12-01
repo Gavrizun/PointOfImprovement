@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТочкаРоста</title>
+<style>
+:root{--bg:#0e1317;--card:#172028;--text:#edf4f8;--muted:#9fb2c0;--accent:#38bdf8;--accent2:#7dd3fc;--line:#263542;--g:#4cc57f;--y:#f0b93a;--r:#ff6b70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;margin:.2em 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.15rem;margin:0 0 12px}
+h3{font-size:1rem;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.muted{color:var(--muted);font-size:.92rem}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06141f;border:0;border-radius:12px;padding:12px 22px;font-weight:700;margin-top:16px}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.tag{display:inline-block;font-size:.78rem;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:1px 10px;margin-bottom:8px}
+.level{font-size:2rem;font-weight:800;margin:4px 0}
+.bar{margin:12px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}
+.bar .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:4px}
+.bar .fill{height:100%}
+.it{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}
+.it.s1{border-color:var(--r)}.it.s2{border-color:var(--y)}
+.it b{display:block}
+.chips span{display:inline-block;border:1px solid var(--g);color:var(--g);border-radius:20px;padding:1px 10px;margin:3px 4px 0 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>ТочкаРоста</h1>
+<p class="muted">15 вопросов в 4 блоках. В конце вы увидите общий уровень, результат по блокам и конкретные вопросы, где вы набрали меньше баллов.</p>
+<div id="app"></div>
+</main>
+<script>
+var B=[
+{n:"Базовые навыки",s:"Чувство тела и ритма",q:[
+{t:"Ритм",q:"Как вам даётся ритм музыки?",o:["Легко ловлю бит, даже если музыка незнакомая.","Попадаю в такт, но иногда сбиваюсь на сложных треках.","Мне сложно двигаться строго под музыку, часто невпопад."],tip:"Считайте восьмёрки под разные треки и хлопайте по биту по 5 минут в день."},
+{t:"Изоляция",q:"Умеете ли вы делать изоляцию (двигать одной частью тела, пока остальные статичны)?",o:["Да, легко делаю изоляцию головы, грудной клетки и таза.","Получается изолировать только некоторые части тела, остальные остаются зажатыми.","Не понимаю, как это делать, двигаюсь всем телом сразу."],tip:"Изолируйте голову, грудную клетку и таз по очереди перед зеркалом."},
+{t:"Координация",q:"Как у вас с координацией (когда руки и ноги делают разные движения)?",o:["Свободно выполняю сложные связки, руки и ноги слушаются.","Могу повторить, но иногда путаюсь, если движения быстрые.","Постоянно путаюсь, мне тяжело делать два действия одновременно."],tip:"Разные движения рук и ног в медленном темпе, затем постепенно ускоряйтесь."},
+{t:"Баланс",q:"Насколько вы чувствуете своё тело в пространстве?",o:["Отлично контролирую баланс, легко делаю вращения и риски.","Иногда теряю равновесие при смене позы.","Часто шатает, боюсь упасть при быстрых движениях."],tip:"Стойка на одной ноге 3×30 секунд, затем с закрытыми глазами."}]},
+{n:"Техника и качество движения",s:"",q:[
+{t:"Стопы",q:"Как вы работаете со стопами?",o:["Активно использую полупальцы, перекаты и полную стопу.","Стараюсь уделять стопам внимание, но редко вспоминаю о них в момент самого движения.","Танцую на плоской стопе, не задумываюсь о работе стоп."],tip:"Перекаты и работа на полупальцах: 3 подхода у стены или станка."},
+{t:"Амплитуда",q:"Какова амплитуда ваших движений?",o:["Могу регулировать широту своего танца: хорошо владею телом как во внешнем объёме, так и во внутреннем.","Стараюсь контрастировать, но не всегда получается чётко разграничить широкие и мелкие движения.","Движения нейтральные, не получается работать ни широко, ни мелко внутри тела."],tip:"Станцуйте связку сначала широко, затем мелко и внутри тела, следя за чёткостью перехода."},
+{t:"Уровни",q:"Умеете ли вы использовать разные уровни (партер, пол, верхний уровень)?",o:["Легко и быстро переключаюсь между уровнями.","Могу работать на разных уровнях, но мне сложно в них оставаться или выполнять сами переходы.","Работаю только на одном уровне."],tip:"Отрабатывайте переходы стоя → пол → стоя, постепенно без помощи рук."},
+{t:"Выносливость",q:"Насколько вы выносливы?",o:["Легко выдерживаю интенсивный танец до конца трека.","К концу трека начинаю уставать и терять качество.","Задыхаюсь уже через минуту активного танца."],tip:"Интервалы: 30 секунд интенсивного танца, 30 секунд отдыха, 8 раундов."}]},
+{n:"Музыкальность и импровизация",s:"",q:[
+{t:"Акценты в музыке",q:"Слышите ли вы акценты и текстуру музыки?",o:["Слышу все слои трека (бас, хлопки, скрипки) и выделяю их телом.","Слышу основной бит, но сложные акценты пропускаю.","Просто двигаюсь под общий ритм, не вникая в детали."],tip:"Слушайте трек по слоям (бас, хлопки, мелодия) и выделяйте каждый телом."},
+{t:"Смена характера",q:"Насколько ваш танец соответствует настроению музыки и эмоциям, которые вызывает у вас трек?",o:["Легко подстраиваюсь под настроение трека, меняю текстуру.","Иногда получается, но чаще двигаюсь в привычной манере.","Всегда двигаюсь одинаково, независимо от музыки."],tip:"Станцуйте одну связку резко, плавно, тяжело и легко."},
+{t:"Импровизация",q:"Как вы чувствуете себя в импровизации (джеме)?",o:["Свободно двигаюсь, не возникает ступора и всегда нахожу в импровизации что-то новое.","Импровизирую, но иногда вылезают паттерны.","Не знаю, что делать, и танцую только на паттернах."],tip:"Импровизируйте по 3 минуты в день с ограничением, например одной частью тела."},
+{t:"Работа в группе",q:"Умеете ли вы работать в паре или в группе (чувствовать партнёра и команду)?",o:["Быстро «знакомлюсь» с партнёром, часто почти сразу начинаю его чувствовать.","Могу танцевать с разными людьми, но не всегда сразу получается их почувствовать: мне нужно время, чтобы понять их танец.","Мне комфортнее танцевать одному, в группе теряюсь."],tip:"Повторяйте за партнёром как в зеркале, потом по очереди ведите и следуйте."}]},
+{n:"Исполнение и сцена",s:"",q:[
+{t:"Взгляд",q:"Куда направлен ваш взгляд во время танца?",o:["Работаю со взглядом, использую его как инструмент танца и взаимодействия со зрителем.","Смотрю в определённую точку, чтобы не сбиться, и редко вспоминаю про взгляд как инструмент.","Смотрю в пол, боюсь смотреть на людей."],tip:"Практикуйте взгляд в одну точку, расфокус и взгляд на свою руку."},
+{t:"Ошибки на сцене",q:"Как вы справляетесь с ошибками во время выступления?",o:["Продолжаю танцевать как ни в чем не бывало, импровизирую.","Останавливаюсь на секунду, но потом догоняю.","Паникую, зажимаюсь и могу бросить танец."],tip:"Намеренно «ошибайтесь» на репетиции и продолжайте танец без остановки."},
+{t:"Эмоции",q:"Как вы работаете с эмоциями в танце?",o:["Целенаправленно работаю с эмоциями и использую их как инструмент общения со зрителем.","Стараюсь показывать эмоции, но уделяю этому недостаточно внимания.","Не задумываюсь об эмоциях."],tip:"Снимайте себя на видео и добавляйте эмоцию или образ к каждой фразе."}]}
+];
+var LV=[[15,"Новичок","Рекомендуем базу: ритм, изоляция, координация."],[26,"Продолжающий","Рекомендуем: работа с уровнями, амплитуда, текстура."],[36,"Продвинутый","Рекомендуем: работа над подачей, импровизацией и уникальным стилем."]];
+var ICON=["","🔴","🟡","🟢"],COL=["","var(--r)","var(--y)","var(--g)"];
+var Q=[];B.forEach(function(b,bi){b.q.forEach(function(q){Q.push({b:bi,q:q})})});
+var i=0,ans=[],app=document.getElementById("app");
+function start(){i=0;ans=[];var prev="";try{var p=localStorage.getItem("dance_last");if(p)prev='<p class="muted">Прошлый результат: '+JSON.parse(p).total+' из 45 баллов.</p>'}catch(e){}
+app.innerHTML='<div class="card"><h2>Готовы?</h2><p class="muted">Выберите вариант, который лучше всего вас описывает. Отвечайте честно: так результат будет точнее. Это займёт около 3 минут.</p>'+prev+'<button class="btn" id="go">Начать</button></div>';document.getElementById("go").onclick=ask}
+function ask(){
+var it=Q[i],b=B[it.b];
+var h='<div class="card"><div class="prog"><div style="width:'+(i/Q.length*100)+'%"></div></div><p class="muted">Вопрос '+(i+1)+' из '+Q.length+'</p><span class="tag">'+b.n+'</span><h2>'+it.q.q+'</h2>';
+it.q.o.forEach(function(t,k){h+='<button class="opt" data-s="'+(3-k)+'">'+t+'</button>'});
+if(i>0)h+='<button class="btn ghost" id="back">← Назад</button>';
+h+='</div>';app.innerHTML=h;
+Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){ans[i]=+b.dataset.s;i++;i<Q.length?ask():result()}});
+var bk=document.getElementById("back");if(bk)bk.onclick=function(){i--;ask()}}
+function result(){
+var total=ans.reduce(function(a,b){return a+b},0);
+var lv=LV[0];LV.forEach(function(l){if(total>=l[0])lv=l});
+var bs=B.map(function(b,bi){var s=0,m=0;Q.forEach(function(it,k){if(it.b===bi){s+=ans[k];m+=3}});return{b:b,s:s,m:m,p:s/m,bi:bi}});
+var h='<div class="card"><p class="muted">Ваш уровень</p><div class="level">'+lv[1]+'</div><p><b>'+total+' из 45 баллов</b></p><p>'+lv[2]+'</p>';
+bs.forEach(function(r){var c=r.p>.8?"var(--g)":r.p>.55?"var(--y)":"var(--r)";h+='<div class="bar"><div class="row"><span>'+r.b.n+'</span><span>'+r.s+' из '+r.m+'</span></div><div class="track"><div class="fill" style="width:'+Math.round(r.p*100)+'%;background:'+c+'"></div></div></div>'});
+h+='</div><div class="card"><h2>Где вы набрали меньше баллов</h2><p class="muted">Блоки идут от самого слабого. Красным отмечены вопросы с 1 баллом (в приоритете), жёлтым с 2 баллами.</p>';
+var strong=[];
+bs.slice().sort(function(a,b){return a.p-b.p}).forEach(function(r){
+var weak=[];Q.forEach(function(it,k){if(it.b===r.bi){if(ans[k]<3)weak.push({it:it,s:ans[k]});else strong.push(it.q.t)}});
+weak.sort(function(a,b){return a.s-b.s});
+if(weak.length){h+='<h3>'+r.b.n+' · '+r.s+' из '+r.m+'</h3>';weak.forEach(function(w){h+='<div class="it s'+w.s+'"><b>'+w.it.q.t+'</b><span class="muted">'+w.it.q.tip+'</span></div>'})}});
+if(strong.length){h+='<h3>Сильные стороны</h3><div class="chips">';strong.forEach(function(t){h+='<span>'+t+'</span>'});h+='</div>'}
+h+='</div><div class="card"><h2>⭐ Фидбек от профессионального танцора</h2><p class="muted">Скоро: загрузите видео и получите разбор от тренера (платная функция).</p></div><button class="btn" id="again">Пройти заново</button>';
+app.innerHTML=h;
+try{localStorage.setItem("dance_last",JSON.stringify({total:total,answers:ans}))}catch(e){}
+document.getElementById("again").onclick=start;window.scrollTo(0,0)}
+start();
+</script>
+</body>
+</html>
